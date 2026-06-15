@@ -1,0 +1,33 @@
+@import './tokens.css';
+@import './tokens.css';
+@import './animations.css';
+/* Prevent horizontal accidental scrolling completely on mobile devices */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ensure images and layouts scale responsively without breaks */
+img, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Base interactive styling */
+button, input, select {
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+/* Make sure IM Fell English italic works correctly when class is applied */
+.font-romantic-italic {
+  font-family: var(--font-romantic);
+  font-style: italic;
+}

@@ -1,0 +1,47 @@
+/* 3D Perspective Container */
+.perspective-container {
+  perspective: 400px;
+}
+
+/* The physical flip animation */
+@keyframes flipBottom {
+  0% { transform: rotateX(90deg); opacity: 0; }
+  100% { transform: rotateX(0deg); opacity: 1; }
+}
+
+.animate-flip {
+  animation: flipBottom 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  transform-origin: top;
+}
+/* Ambient Petal Drift */
+@keyframes drift {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.petal-element {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  animation: drift linear infinite;
+  will-change: transform; /* Optimizes for mobile performance */
+}
+
+/* Respect user accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+  .petal-element {
+    display: none;
+  }
+}
